@@ -50,10 +50,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -->
 </head><body><canvas id="view" tabindex="0" aria-label="彩葉の部屋の一人称3Dビュー"></canvas>
-<div id="loading" role="status"><h1>彩葉の部屋</h1><p id="message">読み込み中…</p><span id="detail"></span></div>
-<div id="hud" hidden><div id="bar"><div id="title">彩葉の部屋</div><div id="controls"><select id="layout" class="panel" aria-label="部屋の時期"><option value="1">一人暮らし</option><option value="2">かぐやと同居</option></select><select id="views" class="panel" aria-label="移動先"><option value="entry">室内の入口</option><option value="landing">共用廊下</option><option value="desk">勉強机</option><option value="spines">本棚の背</option><option value="spread">机の見開き</option><option value="shrine">ヤチヨの神棚</option><option value="closet">襖の中</option><option value="fridge">冷蔵庫の中</option><option value="window">窓辺</option><option value="mirror">姿見</option><option value="tableMirror">卓上の鏡</option><option value="studio">配信卓</option><option value="stairs">外階段の下</option><option value="road">自販機の前</option><option value="lane">住宅地の路地</option></select></div></div>
-<div id="reticle"></div><div id="pad" role="group" aria-label="移動パッド"><span id="thumb"></span></div><div class="footer"><button id="help" class="panel" aria-label="操作方法">?</button><button id="lower" class="panel" aria-pressed="false">目線を変える</button></div><div id="instructions" class="panel" hidden><p class="desktopTip">WASD で移動、マウスまたはドラッグで周囲を見ます。E で建具を開閉。ホイールで拡大。C で目線を下げ、Esc でマウスを戻します。</p><p class="touchTip">左下のパッドで移動。空いている画面をドラッグして周囲を見ます。2本指で拡大できます。建具に近づくと開閉ボタンが出ます。</p><label>画角<input id="fov" type="range" min="13" max="79" step="1" value="63"></label><label>表示品質<select id="quality"><option value="auto">自動</option><option value="light">軽量</option><option value="full">高精細</option></select></label><p class="credit">『超かぐや姫！』非公式ファン制作。部屋の寸法と映像に映らない街区は推定です。<br>空　<a href="https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky" target="_blank" rel="noopener">Kloofendal 48d Partly Cloudy（CC0）</a><br>建材写真　<a href="https://polyhaven.com/license" target="_blank" rel="noopener">Poly Haven（CC0）</a><br>図版　国立国会図書館蔵『竹取物語 上』（江戸前期写、本別12-3）。第5・第3コマの一部。<a href="https://ndlsearch.ndl.go.jp/books/R100000039-I1287221" target="_blank" rel="noopener">書誌・PDM</a>／<a href="https://dl.ndl.go.jp/pid/1287221" target="_blank" rel="noopener">資料</a><br>3D 表示　<a href="https://github.com/mrdoob/three.js/blob/r160/LICENSE" target="_blank" rel="noopener">Three.js（MIT）</a></p></div><button id="action" class="panel" hidden></button><div id="welcome" hidden><button id="start">歩き始める</button></div></div>
-<script id="config" type="application/json">{"external":true,"sky":{"day":"static/sky-day-a372de66cc0c77.webp","afternoon":"static/sky-afternoon-635fac1ebed76d.webp"},"full":{"geometry":"static/full-6e0e75ba286323.geom","images":"static/full-images-4d24bf8dbe1f0d.json","scene":"static/full-58cfb9600ee11c.json"},"light":{"geometry":"static/light-a37c0cd0488020.geom","images":"static/light-images-33f53264335280.json","scene":"static/light-1cfc328b9eeb82.json"}}</script>
+<div id="loading" role="status"><h1>彩葉の部屋</h1><p id="message">読み込み中…</p><span id="detail"></span><div id="recovery" hidden><button id="again" class="panel">読み込みをやり直す</button> <button id="lighter" class="panel">軽量版で開く</button></div></div>
+<div id="hud" hidden><div id="bar"><div id="title">彩葉の部屋</div><div id="controls"><select id="layout" class="panel" aria-label="部屋の時期"><option value="1">一人暮らし</option><option value="2">かぐやと同居</option></select><select id="views" class="panel" aria-label="移動先"><option value="entry">室内の入口</option><option value="landing">共用廊下</option><option value="desk">勉強机</option><option value="spines">本棚の背</option><option value="spread">机の見開き</option><option value="shrine">ヤチヨの神棚</option><option value="closet">襖の中</option><option value="fridge">冷蔵庫の中</option><option value="window">窓辺</option><option value="mirror">姿見</option><option value="tableMirror">卓上の鏡</option><option value="studio">配信卓</option><option value="stairs">外階段の下</option><option value="road">自販機の前</option><option value="lane">住宅地の路地</option><option value="pole">七色の電柱</option></select></div></div>
+<div id="reticle"></div><div id="pad" role="group" aria-label="移動パッド"><span id="thumb"></span></div><div class="footer"><button id="help" class="panel" aria-label="操作方法">?</button><button id="lower" class="panel" aria-pressed="false">目線を変える</button></div><div id="instructions" class="panel" hidden><p class="desktopTip">WASD で移動、マウスまたはドラッグで周囲を見ます。E で建具の開閉や電柱の点灯。ホイールで拡大。C で目線を下げ、Esc でマウスを戻します。</p><p class="touchTip">左下のパッドで移動。空いている画面をドラッグして周囲を見ます。2本指で拡大できます。建具や電柱に近づくと操作ボタンが出ます。</p><label>画角<input id="fov" type="range" min="13" max="79" step="1" value="63"></label><label>表示品質<select id="quality"><option value="auto">自動</option><option value="light">軽量</option><option value="full">高精細</option></select></label><p class="credit">『超かぐや姫！』非公式ファン制作。部屋の寸法と映像に映らない街区は推定です。<br>空　<a href="https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky" target="_blank" rel="noopener">Kloofendal 48d Partly Cloudy（CC0）</a><br>建材写真　<a href="https://polyhaven.com/license" target="_blank" rel="noopener">Poly Haven（CC0）</a><br>図版　国立国会図書館蔵『竹取物語 上』（江戸前期写、本別12-3）。第5・第3コマの一部。<a href="https://ndlsearch.ndl.go.jp/books/R100000039-I1287221" target="_blank" rel="noopener">書誌・PDM</a>／<a href="https://dl.ndl.go.jp/pid/1287221" target="_blank" rel="noopener">資料</a><br>3D 表示　<a href="https://github.com/mrdoob/three.js/blob/r160/LICENSE" target="_blank" rel="noopener">Three.js（MIT）</a></p></div><button id="action" class="panel" hidden></button><div id="welcome" hidden><button id="start">歩き始める</button></div></div>
+<script id="config" type="application/json">{"external":true,"sky":{"day":"static/sky-day-a372de66cc0c77.webp","afternoon":"static/sky-afternoon-635fac1ebed76d.webp"},"full":{"geometry":[{"url":"static/full-part-36d1e511c4eac2.bin","bytes":2097152},{"url":"static/full-part-3bfafca951624e.bin","bytes":2097152},{"url":"static/full-part-ef1bcd4b229fce.bin","bytes":2097152},{"url":"static/full-part-f3560bccb35393.bin","bytes":2097152},{"url":"static/full-part-1a41d4d764369a.bin","bytes":2097152},{"url":"static/full-part-1b791139aae84f.bin","bytes":2097152},{"url":"static/full-part-a5d1aef524e138.bin","bytes":2097152},{"url":"static/full-part-c087b85fc58a96.bin","bytes":2097152},{"url":"static/full-part-09489b3d0f2fbf.bin","bytes":2097152},{"url":"static/full-part-223302cd6bbe48.bin","bytes":2097152},{"url":"static/full-part-03215a8231e221.bin","bytes":2097152},{"url":"static/full-part-3a0c5bdcaf5330.bin","bytes":2097152},{"url":"static/full-part-99ef945ca4446a.bin","bytes":2097152},{"url":"static/full-part-155c55291c278f.bin","bytes":2097152},{"url":"static/full-part-069a94adc0dde0.bin","bytes":2097152},{"url":"static/full-part-cac2bbebd905d2.bin","bytes":1796627}],"images":"static/full-images-7310468a4041be.json","scene":"static/full-497b179af6625a.json"},"light":{"geometry":[{"url":"static/light-part-2b31b632d8d63c.bin","bytes":2097152},{"url":"static/light-part-d0719f01967497.bin","bytes":2097152},{"url":"static/light-part-f16534d002c653.bin","bytes":2097152},{"url":"static/light-part-f5c9c942727fb5.bin","bytes":2097152},{"url":"static/light-part-3c56e11539d84c.bin","bytes":2097152},{"url":"static/light-part-ccc76e57a52917.bin","bytes":2097152},{"url":"static/light-part-9975b973e8e47b.bin","bytes":2097152},{"url":"static/light-part-4c7acde2320d8c.bin","bytes":2097152},{"url":"static/light-part-2086d6ce59221c.bin","bytes":2097152},{"url":"static/light-part-0116f4c0419845.bin","bytes":2097152},{"url":"static/light-part-4a8eb3ed8431d5.bin","bytes":428413}],"images":"static/light-images-2a272c70589a79.json","scene":"static/light-adb02777925ea0.json"}}</script>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
  * @license
@@ -352,19 +352,58 @@ Reflector.ReflectorShader = {
 };
 
 return Reflector;
-})();</script><script>'use strict';
+})();</script><script>function finishGrain(THREE) {
+  // A periodic texture carries separate mesoscopic mottling, submillimetre
+  // aggregate and porous timber. All three are sampled in the scene's metres.
+  let seed=2872026; const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+  const dimension=256,grid={};for(const s of [4,8,16,32,128,256])grid[s]=Float32Array.from({length:s*s},random);
+  function sample(x,y,n){const px=x*n/dimension,py=y*n/dimension,ix=Math.floor(px),iy=Math.floor(py);let ax=px-ix,ay=py-iy;ax=ax*ax*(3-2*ax);ay=ay*ay*(3-2*ay);const g=grid[n],read=(a,b)=>g[((b+n)%n)*n+((a+n)%n)];return (read(ix,iy)*(1-ax)+read(ix+1,iy)*ax)*(1-ay)+(read(ix,iy+1)*(1-ax)+read(ix+1,iy+1)*ax)*ay;}
+  const bytes=new Uint8Array(dimension*dimension*4);
+  for(let y=0;y<dimension;y++)for(let x=0;x<dimension;x++){const i=(y*dimension+x)*4;const a=sample(x,y,4),b=sample(x,y,8),c=sample(x,y,32),d=sample(x,y,128);bytes[i]=255*(a*.50+b*.28+c*.22);bytes[i+1]=255*(grid[256][y*dimension+x]*.66+d*.34);bytes[i+2]=255*(.25+.20*Math.sin(Math.PI*2*(y/16+1.31*a+.26*b))+.24*b+.285*d);bytes[i+3]=255;}
+  const tex=new THREE.DataTexture(bytes,dimension,dimension,THREE.RGBAFormat);tex.wrapS=THREE.RepeatWrapping;tex.wrapT=THREE.RepeatWrapping;tex.magFilter=THREE.LinearFilter;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.generateMipmaps=true;tex.needsUpdate=true;
+  return function apply(m,mode){if(!mode)return;m.customProgramCacheKey=()=> 'native-grain-'+mode;m.onBeforeCompile=shader=>{
+    shader.uniforms.irohaSurface={value:tex};shader.vertexShader='varying vec3 irohaPosition;\nvarying vec3 irohaNormal;\n'+shader.vertexShader;
+    shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nirohaPosition=position; irohaNormal=normalize(normal);');
+    shader.fragmentShader='uniform sampler2D irohaSurface;\nvarying vec3 irohaPosition;\nvarying vec3 irohaNormal;\n'+shader.fragmentShader;
+    let code=`vec3 na=abs(irohaNormal);vec2 plane=na.z>max(na.x,na.y)?irohaPosition.xy:(na.x>na.y?irohaPosition.yz:irohaPosition.xz);`;
+    if(mode===1)code+=`float broad=texture2D(irohaSurface,plane*.67).r;float grain=texture2D(irohaSurface,plane*2.25).g;float tiny=texture2D(irohaSurface,plane*4.69+vec2(.16,.37)).g;float grit=.52*(grain-.50)+.25*(broad-.50)+.13*(tiny-.50);diffuseColor.rgb*=1.+grit;diffuseColor.rgb+=vec3(.036)*smoothstep(.70,.88,grain);`;
+    else if(mode===2)code+=`float chalk=texture2D(irohaSurface,plane*1.39).r;float pores=texture2D(irohaSurface,plane*2.18+vec2(.31,.13)).g;diffuseColor.rgb*=1.+.19*(chalk-.50)+.14*(pores-.50);`;
+    else code+=`float fibre=texture2D(irohaSurface,plane*vec2(.64,1.21)).b;float sap=texture2D(irohaSurface,plane*.8).r;diffuseColor.rgb*=1.+.23*(fibre-.50)+.14*(sap-.50);`;
+    shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+code);};};
+}
+
+'use strict';
 (async function () {
   const $=id=>document.getElementById(id), info=$('message'), canvas=$('view');
+  let activeTier='',cfg,category='data';
+  function issue(category,kind,url,reason){const e=new Error(reason);e.category=category;e.kind=kind;e.url=url;return e;}
+  function recover(light,refresh){const url=new URL(location.href);if(cfg?.onlyTier){url.pathname=url.pathname.replace(/offline(?:_full)?\.html$/,light?'offline.html':'offline_full.html');}if(light)url.searchParams.set('detail','light');if(refresh&&url.protocol!=='file:')url.searchParams.set('reload',String(Date.now()));location.replace(url.href);}
   try {
-    const cfg=JSON.parse($('config').textContent),params=new URLSearchParams(location.search),requested=params.get('detail');
+    cfg=JSON.parse($('config').textContent);const params=new URLSearchParams(location.search),requested=cfg.onlyTier||params.get('detail');
     const touch=matchMedia('(pointer:coarse),(hover:none)').matches||navigator.maxTouchPoints>0||/iPhone|iPad|Android/i.test(navigator.userAgent);document.documentElement.classList.toggle('touchUI',touch);
-    const mobile=requested==='light'||requested!=='full'&&(touch||innerWidth<710);const tier=mobile?'light':'full';
+    const mobile=requested==='light'||requested!=='full'&&(touch||innerWidth<710);const tier=mobile?'light':'full';activeTier=tier;
     const retryPause=attempt=>new Promise(done=>setTimeout(done,160*2**attempt));
-    async function acquire(url){let failure;for(let a=0;a<3;a++){try{const response=await fetch(url);if(!response.ok)throw Error(response.status+' '+url);return response;}catch(e){failure=e;if(a<2)await retryPause(a);}}throw failure;}
-    async function localJSON(url){return (await acquire(url)).json();}
-    const sceneData=cfg.external?await localJSON(cfg[tier].scene):JSON.parse($('data-'+tier).textContent);
-    const images=cfg.external?await localJSON(cfg[tier].images):JSON.parse($('textures-'+tier).textContent);
+    async function acquire(url,kind,type,expected=0){
+      let last;
+      for(let attempt=0;attempt<3;attempt++){
+        const control=new AbortController(),timeout=setTimeout(()=>control.abort(),45000);
+        try{
+          const result=await fetch(url,{cache:attempt?'reload':'force-cache',signal:control.signal});
+          if(!result.ok)throw Error('HTTP '+result.status);
+          const data=await result[type]();
+          if(expected&&data.byteLength!==expected)throw Error('受信した長さが異なります（'+data.byteLength+' / '+expected+' B）');
+          return data;
+        }catch(e){last=e;}finally{clearTimeout(timeout);}
+        if(attempt<2)await retryPause(attempt);
+      }
+      throw issue('network',kind,url,last.name==='AbortError'?'45秒以内に受信できませんでした。':last.message);
+    }
+    const sceneData=cfg.external?await acquire(cfg[tier].scene,'部屋の構成','json'):JSON.parse($('data-'+tier).textContent);
+    const images=cfg.external?await acquire(cfg[tier].images,'画像一覧','json'):JSON.parse($('textures-'+tier).textContent);
+    category='webgl';
     const renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:false});
+    category='data';
+    canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();$('hud').hidden=true;$('loading').hidden=false;showFailure(issue('graphics','3Dの描画','','グラフィックスのメモリが解放されました。'));},{once:true});
     renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
     renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
     const scene=new THREE.Scene();scene.background=new THREE.Color('#c3d9e0');scene.fog=new THREE.FogExp2('#c5d6d8',.0085);
@@ -376,6 +415,12 @@ return Reflector;
     const player={x:-.45,y:-2.00,z:0};const keys=new Set();const analog={x:0,y:0};let looking=null,stick=null,pinch=null;const contacts=new Map();
     const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));const vec=p=>new THREE.Vector3(...p);
     const toWorld=(x,y,z)=>new THREE.Vector3(x,z,-y);
+    const fixtures=sceneData.fixtures||{},pole=fixtures.pole;
+    const lampAmount={value:0},lampPhase={value:0},poleLamps=[];
+    let poleOn=false,poleClock=0,cubeAt=-3,lastPolePaint=-1;
+    const fridgeLight=new THREE.PointLight(0xfff1d6,0,.56,2);fridgeLight.position.copy(toWorld(...(fixtures.fridgeLight||[-1.230,-1.570,.847])));scene.add(fridgeLight);
+    let fridgeLens;
+    for(const source of (fixtures.poleLights||[])){const light=new THREE.PointLight(0xffffff,0,source.h<1?2.1:2.8,2);light.position.copy(toWorld(...source.p));scene.add(light);poleLamps.push({light,height:source.h});}
     const stat={frames:0,tier,sky:!!cfg.sky,triangles:sceneData.triangles,objects:sceneData.objects,mirrorFrames:mirrorCounters,convexFrames:0};
     const doorKeys=Object.keys(sceneData.doors);
     for(const key of doorKeys){const prop=sceneData.doors[key];motions[key]={t:0,want:0,...prop};}
@@ -384,47 +429,74 @@ return Reflector;
       const key=l+'|'+g;if(stages[key])return stages[key].inner;
       const motion=motions[g],outer=new THREE.Group(),inner=new THREE.Group();outer.position.fromArray(motion.pivot);inner.position.fromArray(motion.pivot).multiplyScalar(-1);outer.add(inner);variants[l].add(outer);stages[key]={g,outer,inner};return inner;
     }
-    const hemi=new THREE.HemisphereLight(0xe7f3ff,0xb8a38c,1.36);scene.add(hemi);
+    let lightCell='';const hemi=new THREE.HemisphereLight(0xe7f3ff,0xb8a38c,1.36);scene.add(hemi);
     const sun=new THREE.DirectionalLight(0xffe4b4,2.13);sun.position.copy(toWorld(4.4,5.4,4.7));sun.target.position.copy(toWorld(-.3,-.28,.24));scene.add(sun,sun.target);
     sun.castShadow=true;const shadowRes=mobile?768:2048;sun.shadow.mapSize.set(shadowRes,shadowRes);const sc=sun.shadow.camera;sc.left=-4.4;sc.right=4.4;sc.bottom=-4.2;sc.top=4.2;sc.near=.1;sc.far=19;sun.shadow.bias=-.00019;sun.shadow.normalBias=.0018;
     for(const [x,y,z,color,power,dist] of [[0,2.06,1.48,0xd9ebff,2.5,5.6],[1.45,1.24,1.46,0xfff3df,1.45,5.1],[-.55,-2.36,1.88,0xffe9cc,.90,4.1],[.05,-.2,2.16,0xf5f4ef,.40,4.0]]){const l=new THREE.PointLight(color,power,dist,2);l.position.copy(toWorld(x,y,z));scene.add(l);}
     let fidelityDpr=Math.min(devicePixelRatio||1,mobile?1.03:1.28),redraw=true;function resized(){const w=innerWidth,h=innerHeight;renderer.setPixelRatio(fidelityDpr);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();redraw=true;} resized();addEventListener('resize',resized);
-    const skies={};const skyWork=Promise.all(Object.entries(cfg.sky||{}).map(async ([key,url])=>{let loaded;for(let j=0;j<3;j++){try{loaded=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('空を読み込めません。'));im.src=url;});break;}catch(e){if(j===2)throw e;await retryPause(j);}}const t=new THREE.Texture(loaded);t.mapping=THREE.EquirectangularReflectionMapping;t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;skies[key]=t;}));skyWork.catch(()=>{});
+    async function readImage(url,kind){
+      const objectURL=cfg.external?URL.createObjectURL(await acquire(url,kind,'blob')):url;
+      try{return await new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(issue('data',kind,cfg.external?url:'','画像を展開できませんでした。'));image.src=objectURL;});}finally{if(cfg.external)URL.revokeObjectURL(objectURL);}
+    }
+    const skies={};const skyWork=Promise.all(Object.entries(cfg.sky||{}).map(async ([key,url])=>{const loaded=await readImage(url,'雲と空');const t=new THREE.Texture(loaded);t.mapping=THREE.EquirectangularReflectionMapping;t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;skies[key]=t;}));skyWork.catch(()=>{});
     const entries=Object.entries(images);let imageCursor=0;
     for(const [id] of entries){const t=new THREE.Texture();t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.RepeatWrapping;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());textures[id]=t;}
-    async function textureWorker(){while(imageCursor<entries.length){const [id,url]=entries[imageCursor++];let image,lastError;for(let a=0;a<3;a++){try{image=await new Promise((resolve,reject)=>{const im=new Image();im.decoding='async';im.onload=()=>resolve(im);im.onerror=()=>reject(Error('テクスチャ '+id+' を読み込めません。'));im.src=url;});break;}catch(e){lastError=e;if(a<2)await retryPause(a);}}if(!image)throw lastError;textures[id].image=image;textures[id].needsUpdate=true;}}
+    async function textureWorker(){while(imageCursor<entries.length){const [id,url]=entries[imageCursor++];textures[id].image=await readImage(url,'室内外の画像 '+id);textures[id].needsUpdate=true;}}
     const textureWork=Promise.all(Array.from({length:Math.min(cfg.external?3:6,entries.length)},textureWorker));textureWork.catch(()=>{});
+    const grainMaterial=finishGrain(THREE);
     for(const s of sceneData.materials){
       const opts={color:0xffffff,vertexColors:true,roughness:s.r,metalness:s.m,side:THREE.DoubleSide};if(s.tex!==null)opts.map=textures[s.tex];
       if(s.alpha<1){opts.transparent=true;opts.opacity=s.alpha;opts.depthWrite=false;}
       if(s.cut){opts.alphaTest=.085;}
       if(s.em>.01 && s.tex!==null){opts.emissive=0xffffff;opts.emissiveMap=textures[s.tex];opts.emissiveIntensity=s.em*.58;}
-      materials.push(new THREE.MeshStandardMaterial(opts));
+      const mat=new THREE.MeshStandardMaterial(opts);grainMaterial(mat,s.grain);materials.push(mat);
+    }
+    function fixtureMaterial(group,index){
+      if(group==='fridge_lens'){fridgeLens=materials[index].clone();fridgeLens.emissive.set(0xffefca);fridgeLens.emissiveIntensity=0;return fridgeLens;}
+      if(!pole||(group!=='pole_body'&&group!=='pole_diffuser'))return materials[index];
+      const mat=materials[index].clone(),mode=sceneData.materials[index].grain;grainMaterial(mat,mode);
+      const previous=mat.onBeforeCompile.bind(mat);
+      mat.customProgramCacheKey=()=>group+'-grain-'+mode;
+      mat.onBeforeCompile=shader=>{
+        previous(shader);shader.uniforms.poleLevel=lampAmount;shader.uniforms.polePhase=lampPhase;shader.uniforms.poleBottom={value:pole.base[2]};
+        shader.vertexShader='varying float poleHeight; uniform float poleBottom;\n'+shader.vertexShader;
+        shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\npoleHeight=position.z-poleBottom;');
+        shader.fragmentShader='varying float poleHeight; uniform float poleLevel; uniform float polePhase;\n'+shader.fragmentShader;
+        const panel=group==='pole_body',colour='float h=fract(poleHeight*(1.035/6.10)-polePhase);vec3 ramp=clamp(abs(fract(h+vec3(0.,.6666667,.3333333))*6.-3.)-1.,0.,1.);vec3 rainbow=.97*mix(vec3(1.),ramp,.99);';
+        shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n'+colour+'diffuseColor.rgb=mix(diffuseColor.rgb,rainbow,poleLevel*'+(panel?'.88':'.93')+');totalEmissiveRadiance+=rainbow*(poleLevel*'+(panel?'1.86':'3.60')+');');
+      };
+      return mat;
     }
     info.textContent='部屋の形を読み込んでいます…';
     let compressed;
-    if(cfg.external){const r=await acquire(cfg[tier].geometry);compressed=await r.blob();}
+    if(cfg.external){
+      const links=cfg[tier].geometry,parts=Array.isArray(links)?links:[{url:links}],blocks=new Array(parts.length);
+      let cursor=0,done=0,failed=false;
+      async function nextPart(){while(!failed&&cursor<parts.length){const i=cursor++,part=parts[i];try{blocks[i]=await acquire(part.url,'3D形状 '+(i+1)+'／'+parts.length,'arrayBuffer',part.bytes);}catch(e){failed=true;throw e;}info.textContent='部屋の形を読み込み中　'+(++done)+'／'+parts.length;}}
+      await Promise.all(Array.from({length:Math.min(mobile?2:3,parts.length)},nextPart));compressed=new Blob(blocks);
+    }
     else{const base=$('geometry-'+tier).textContent.trim();const packed=new Uint8Array(Math.floor(base.length*3/4));let bytes=0;
       for(let i=0;i<base.length;i+=131072){const b=atob(base.slice(i,i+131072));for(let j=0;j<b.length;j++)packed[bytes++]=b.charCodeAt(j);}
-      compressed=new Blob([packed.subarray(0,bytes)]);for(const mode of ['light','full'])$('geometry-'+mode).textContent='';}
+      compressed=new Blob([packed.subarray(0,bytes)]);for(const mode of ['light','full'])if($('geometry-'+mode))$('geometry-'+mode).textContent='';}
     let storage;
     if(typeof DecompressionStream==='function'){const stream=compressed.stream().pipeThrough(new DecompressionStream('gzip'));storage=await new Response(stream).arrayBuffer();}
     else{const decoded=fflate.gunzipSync(new Uint8Array(await compressed.arrayBuffer()));storage=decoded.byteOffset===0&&decoded.byteLength===decoded.buffer.byteLength?decoded.buffer:decoded.slice().buffer;}
-    const raw=new DataView(storage);let pos=0;
-    const srgb=new Float32Array(256);for(let i=0;i<256;i++){const x=i/255;srgb[i]=x<=.04045?x/12.92:((x+.055)/1.055)**2.4;}
+    compressed=null;let raw=new DataView(storage),pos=0;
+    const srgb=new Uint16Array(256);for(let i=0;i<256;i++){const x=i/255;srgb[i]=Math.round(65535*(x<=.04045?x/12.92:((x+.055)/1.055)**2.4));}
     const halves=new Float32Array(65536);for(let i=0;i<65536;i++){const a=i>>15?-1:1,e=(i>>10)&31,m=i&1023;halves[i]=e?e===31?0:a*2**(e-15)*(1+m/1024):a*2**-14*m/1024;}
     for(let bi=0;bi<sceneData.batches.length;bi++){
       const [l,g,s,n,ni]=sceneData.batches[bi],geo=new THREE.BufferGeometry();
       const p=new Float32Array(n*3);for(let i=0;i<p.length;i++,pos+=4)p[i]=raw.getInt32(pos,true)/100000;geo.setAttribute('position',new THREE.BufferAttribute(p,3));
-      const normal=new Int8Array(storage,pos,n*3);pos+=n*3;geo.setAttribute('normal',new THREE.BufferAttribute(normal,3,true));
-      const cb=new Uint8Array(storage,pos,n*3);pos+=n*3;const color=new Float32Array(n*3);for(let i=0;i<color.length;i++)color[i]=srgb[cb[i]];geo.setAttribute('color',new THREE.BufferAttribute(color,3));
+      const normal=new Int8Array(new Int8Array(storage,pos,n*3));pos+=n*3;geo.setAttribute('normal',new THREE.BufferAttribute(normal,3,true));
+      const cb=new Uint8Array(storage,pos,n*3);pos+=n*3;const color=new Uint16Array(n*3);for(let i=0;i<color.length;i++)color[i]=srgb[cb[i]];geo.setAttribute('color',new THREE.BufferAttribute(color,3,true));
       if(sceneData.materials[s].tex!==null){const uv=new Float32Array(n*2);for(let i=0;i<uv.length;i++,pos+=2)uv[i]=halves[raw.getUint16(pos,true)];geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));}
       const index=n<=65535?new Uint16Array(ni):new Uint32Array(ni);const w=index.BYTES_PER_ELEMENT;for(let i=0;i<ni;i++,pos+=w)index[i]=w===2?raw.getUint16(pos,true):raw.getUint32(pos,true);geo.setIndex(new THREE.BufferAttribute(index,1));geo.computeBoundingSphere();
-      const obj=new THREE.Mesh(geo,materials[s]);obj.castShadow=sceneData.materials[s].alpha>.75;obj.receiveShadow=true;targetGroup(l,g).add(obj);if(!g && mobile)spatial.push(obj);if(g==='road_mirror')convexMeshes.push(obj);
+      const obj=new THREE.Mesh(geo,fixtureMaterial(g,s));obj.castShadow=sceneData.materials[s].alpha>.75;obj.receiveShadow=true;targetGroup(l,g).add(obj);if(!g && mobile)spatial.push(obj);if(g==='road_mirror')convexMeshes.push(obj);
       if(bi%28===27){info.textContent='家具を配置中　'+Math.round(100*(bi+1)/sceneData.batches.length)+'%';await new Promise(r=>setTimeout(r,0));}
     }
     if(pos!==storage.byteLength)throw new Error('形状データの長さが一致しません。');
-    await Promise.all([textureWork,skyWork]);if(!cfg.external){$('textures-light').textContent='';$('textures-full').textContent='';}
+    storage=null;raw=null;
+    await Promise.all([textureWork,skyWork]);if(!cfg.external){for(const mode of ['light','full'])if($('textures-'+mode))$('textures-'+mode).textContent='';}
     function mirrorShape(w,h){const r=Math.min(w*.011,.002),a=w/2,b=h/2,shape=new THREE.Shape();shape.moveTo(-a+r,-b);shape.lineTo(a-r,-b);shape.quadraticCurveTo(a,-b,a,-b+r);shape.lineTo(a,b-r);shape.quadraticCurveTo(a,b,a-r,b);shape.lineTo(-a+r,b);shape.quadraticCurveTo(-a,b,-a,b-r);shape.lineTo(-a,-b+r);shape.quadraticCurveTo(-a,-b,-a+r,-b);return new THREE.ShapeGeometry(shape,3);}
     for(const s of sceneData.mirrors){
       if(s.convex){cubeTarget=new THREE.WebGLCubeRenderTarget(192,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter});cube=new THREE.CubeCamera(.055,90,cubeTarget);cube.position.copy(toWorld(...s.c));scene.add(cube);for(const m of convexMeshes){m.material=new THREE.MeshBasicMaterial({envMap:cubeTarget.texture,color:0xe9f0f4,reflectivity:.97,combine:THREE.MixOperation,side:THREE.DoubleSide});}continue;}
@@ -448,14 +520,16 @@ return Reflector;
     function stepping(dx,dy){const count=Math.max(1,Math.ceil(Math.hypot(dx,dy)/.045));for(let i=0;i<count;i++){const a=dx/count,b=dy/count;if(!attempt(a,b)){attempt(a,0);attempt(0,b);}}}
     function nearest(){let best=null,score=1e3;const dir=[Math.sin(yaw)*Math.cos(pitch),Math.cos(yaw)*Math.cos(pitch),Math.sin(pitch)];for(const [key,m] of Object.entries(motions)){
       const delta=[m.near[0]-player.x,m.near[1]-player.y,m.near[2]-player.z-eye],len=Math.hypot(...delta);if(len>1.77)continue;const dot=delta.reduce((a,v,i)=>a+v*dir[i],0)/Math.max(.012,len);if(dot<(len>.74?.60:-.10))continue;const merit=len+(.98-dot)*.78;if(merit<score){score=merit;best=key;}}
+      if(pole&&player.z< -1.5){const target=fixtures.poleSwitch||pole.base,dx=target[0]-player.x,dy=target[1]-player.y,dist=Math.hypot(dx,dy),dot=(dx*Math.sin(yaw)+dy*Math.cos(yaw))/Math.max(.001,dist);if(dist<4.35&&dot>(dist<2.0?.34:.91)&&dist*.7<score)return 'pole';}
       return best;}
-    function toggle(key=nearest()){if(!motions[key])return false;const m=motions[key];m.want=m.want>.5?0:1;return true;}
+    function toggle(key=nearest()){if(key==='pole'&&pole){poleOn=!poleOn;staleCube=true;redraw=true;return true;}if(!motions[key])return false;const m=motions[key];m.want=m.want>.5?0:1;return true;}
     function renderDoors(dt){let changed=false;for(const [key,m] of Object.entries(motions)){if(Math.abs(m.t-m.want)<.0001)continue;const previous=m.t;m.t+=Math.sign(m.want-m.t)*Math.min(Math.abs(m.t-m.want),dt*1.23);
       if(boxes.some(b=>b.g===key&&touches(b,player.x,player.y,player.z))){m.t=previous;m.want=previous;continue;}changed=true;for(const st of Object.values(stages))if(st.g===key){st.outer.rotation.z=m.angle*m.t;st.outer.position.set(...m.pivot).addScaledVector(vec(m.slide),m.t);}}
-      if(changed){renderer.shadowMap.needsUpdate=true;staleCube=true;}}
+      if(changed){const amount=clamp((motions.fridge_lower?.t||0)*92/22,0,1);fridgeLight.intensity=.09*amount;if(fridgeLens)fridgeLens.emissiveIntensity=.34*amount;renderer.shadowMap.needsUpdate=true;staleCube=true;}}
     const views={entry:[-.45,-2.065,0,1.46,.18,-.175],landing:[.10,-3.44,-.05,1.45,.025,-.13],desk:[.04,.46,0,1.01,1.06,-.11],closet:[-.66,-.08,0,1.14,-1.525,-.143],fridge:[-.59,-1.78,0,.996,-1.329,-.438],spines:[.90,.165,0,.778,1.571,-.043],spread:[.825,1.685,0,1.31,1.571,-.965],shrine:[.27,-.23,0,1.14,1.28,-.055],window:[-.30,1.43,0,1.39,3.00,-.17],mirror:[-1.013,.163,0,.844,-.170,-.059],tableMirror:[.22,-1.71,0,.567,.491,-.23],studio:[-.25,-1.73,0,1.04,.23,-.36],stairs:[3.316,-3.18,-3.02,1.46,-.035,.045],road:[5.68,-6.48,-3.02,1.48,-.91,.10],lane:[5.61,-7.18,-3.02,1.48,-.06,.014]};
+    views.pole=[6.26,-7.28,-3.02,1.48,-.655,.252];
     function fov(v){camera.fov=clamp(Number(v)||63,13,79);camera.updateProjectionMatrix();$('fov').value=String(Math.round(camera.fov));redraw=true;}
-    function goto(name){if(!views[name])return false;fov(name==='spread'?Math.max(18,2*Math.atan(.178/(.704*camera.aspect))*180/Math.PI):name==='spines'?35:name==='fridge'?38:name==='closet'?59:name==='tableMirror'?33:name==='shrine'?40:name==='desk'?53:63);let [x,y,z,e,yw,pt]=views[name];if(name==='closet'&&motions.closet)motions.closet.want=1;if(name==='fridge'&&motions.fridge_lower)motions.fridge_lower.want=Math.min(1,(85*Math.PI/180)/motions.fridge_lower.angle);if(name==='studio'&&layout!==2)setLayout(2);if(name==='tableMirror'&&layout!==1)setLayout(1);if(name==='road'||name==='lane'){z=terrainAt(x,y)??z;}const foot=support(x,y,z);Object.assign(player,{x,y,z:foot??z});eye=e;crouch=e<1.08;yaw=yw;pitch=pt;paintCam();$('views').value=name;keys.clear();needsUpdate=true;return true;}
+    function goto(name){if(!views[name])return false;fov(name==='spread'?Math.max(18,2*Math.atan(.178/(.704*camera.aspect))*180/Math.PI):name==='spines'?35:name==='pole'?77:name==='fridge'?38:name==='closet'?59:name==='tableMirror'?33:name==='shrine'?40:name==='desk'?53:63);let [x,y,z,e,yw,pt]=views[name];if(name==='closet'&&motions.closet)motions.closet.want=1;if(name==='fridge'&&motions.fridge_lower)motions.fridge_lower.want=Math.min(1,(85*Math.PI/180)/motions.fridge_lower.angle);if(name==='studio'&&layout!==2)setLayout(2);if(name==='tableMirror'&&layout!==1)setLayout(1);if(name==='road'||name==='lane'||name==='pole'){z=terrainAt(x,y)??z;}const foot=support(x,y,z);Object.assign(player,{x,y,z:foot??z});eye=e;crouch=e<1.08;yaw=yw;pitch=pt;paintCam();$('views').value=name;keys.clear();needsUpdate=true;return true;}
     function setLayout(n){layout=Number(n)===2?2:1;if(skies.day)scene.background=layout===2?skies.afternoon:skies.day;variants.forEach((v,i)=>v.visible=i===0||i===layout);$('layout').value=String(layout);renderer.shadowMap.needsUpdate=true;staleCube=true;if(!free(player.x,player.y,player.z))goto('entry');}
     function paintCam(){camera.position.copy(toWorld(player.x,player.y,player.z+eye));camera.rotation.set(pitch,-yaw,0,'YXZ');camera.updateMatrixWorld();}
     let needsUpdate=true;
@@ -470,7 +544,7 @@ return Reflector;
     function begin(lock){$('welcome').hidden=true;$('hud').classList.add('walking');if(lock && matchMedia('(pointer:fine)').matches && canvas.requestPointerLock){try{const r=canvas.requestPointerLock();if(r&&r.catch)r.catch(()=>{});}catch(e){}}}
     $('fov').oninput=e=>fov(e.target.value);
     $('start').onclick=()=>begin(!touch);$('layout').onchange=e=>{setLayout(e.target.value);e.target.blur();};$('views').onchange=e=>{goto(e.target.value);e.target.blur();};$('action').onclick=()=>toggle();$('lower').onclick=setCrouch;$('help').onclick=()=>{$('instructions').hidden=!$('instructions').hidden;};
-    $('quality').value=requested==='light'||requested==='full'?requested:'auto';$('quality').onchange=e=>{const address=new URL(location.href);if(e.target.value==='auto')address.searchParams.delete('detail');else address.searchParams.set('detail',e.target.value);location.href=address.href;};
+    $('quality').value=requested==='light'||requested==='full'?requested:'auto';$('quality').onchange=e=>{if(cfg.onlyTier)return recover(e.target.value!=='full',false);const address=new URL(location.href);if(e.target.value==='auto')address.searchParams.delete('detail');else address.searchParams.set('detail',e.target.value);location.href=address.href;};
     addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyE','KeyC','ShiftLeft','ShiftRight'].includes(e.code)){e.preventDefault();keys.add(e.code);if(!e.repeat&&e.code==='KeyE')toggle();if(!e.repeat&&e.code==='KeyC')setCrouch();if(!ready)return;begin(false);}});addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>{keys.clear();analog.x=analog.y=0;});
     canvas.addEventListener('pointerdown',e=>{if(!ready)return;begin(false);if(document.pointerLockElement===canvas)return;if(e.pointerType==='touch'){contacts.set(e.pointerId,[e.clientX,e.clientY]);if(contacts.size===2){const [a,b]=[...contacts.values()];pinch={distance:Math.hypot(a[0]-b[0],a[1]-b[1]),fov:camera.fov,anchor:screenRay((a[0]+b[0])*.5,(a[1]+b[1])*.5)};looking=null;}}if(!pinch)looking={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
     canvas.addEventListener('wheel',e=>{e.preventDefault();zoomOn(screenRay(e.clientX,e.clientY),e.clientX,e.clientY,camera.fov*Math.exp(clamp(e.deltaY,-200,200)*.00145));},{passive:false});
@@ -479,14 +553,43 @@ return Reflector;
     const pad=$('pad'),thumb=$('thumb');function joy(e){if(stick!==e.pointerId)return;const b=pad.getBoundingClientRect(),dx=(e.clientX-b.left-b.width*.5)/(b.width*.32),dy=(e.clientY-b.top-b.height*.5)/(b.height*.32),d=Math.max(1,Math.hypot(dx,dy));analog.x=dx/d;analog.y=dy/d;thumb.style.transform='translate('+analog.x*22+'px,'+analog.y*22+'px)';}
     pad.addEventListener('pointerdown',e=>{begin(false);stick=e.pointerId;pad.setPointerCapture(stick);joy(e);});pad.addEventListener('pointermove',joy);for(const ev of ['pointerup','pointercancel'])pad.addEventListener(ev,()=>{stick=null;analog.x=analog.y=0;thumb.style.transform='';});
     function mirrorCube(){if(cube&&staleCube&&player.z< -1.5 && camera.position.distanceTo(cube.position)<5.2){for(const m of convexMeshes)m.visible=false;cube.update(renderer,scene);for(const m of convexMeshes)m.visible=true;staleCube=false;stat.convexFrames++;}}
-    function paintFrame(){paintCam();if(mobile){const viewer=new THREE.Vector3(player.x,player.y,player.z+eye);for(const mesh of spatial){const sphere=mesh.geometry.boundingSphere;mesh.visible=sphere.center.distanceToSquared(viewer)<((player.z<-.28?39:25)+sphere.radius)**2;}}mirrorCube();renderer.render(scene,camera);stat.frames++;}
-    let signature='',during=0,slow=0;function animate(now){requestAnimationFrame(animate);if(document.hidden)return;const rawDt=lastFrame?(now-lastFrame)/1000:0,dt=Math.min(.075,rawDt);lastFrame=now;elapsed+=dt;moveInput(dt);renderDoors(dt);const role=nearest();if(role!==activeRole||elapsed>.19){activeRole=role;$('action').hidden=!role;if(role)$('action').textContent=motions[role].name+(motions[role].want>=.7?'を閉める':'を開ける')+(touch?'':'　E');elapsed=0;}
-      const sig=[player.x,player.y,player.z,eye,pitch,yaw,layout,...doorKeys.map(k=>motions[k].t)].join('|');if(redraw||signature!==sig){paintFrame();redraw=false;signature=sig;if(mobile){during++;if(rawDt>.047)slow++;if(during>=22){if(slow>13&&fidelityDpr>.68){fidelityDpr=Math.max(.68,fidelityDpr-.13);resized();}during=slow=0;}}}}
+    function updatePole(now,dt){
+      if(!pole||(!poleOn&&lampAmount.value===0))return false;
+      const old=lampAmount.value,target=poleOn?1:0,dist=Math.hypot(player.x-pole.base[0],player.y-pole.base[1]);
+      if(old!==target)lampAmount.value=old+Math.sign(target-old)*Math.min(Math.abs(old-target),dt*3.2);
+      if(!poleClock)poleClock=now;
+      lampPhase.value=((now-poleClock)/pole.period)%1;
+      for(const item of poleLamps){
+        const hue=item.height*1.035/6.1-lampPhase.value;
+        item.light.color.setHSL(THREE.MathUtils.euclideanModulo(hue,1),.9802,.48985,THREE.LinearSRGBColorSpace);
+        item.light.intensity=lampAmount.value*(item.height<1?1.05:item.height<2?1.43:1.80);
+      }
+      if(!poleOn&&lampAmount.value===0){staleCube=true;poleClock=0;return true;}
+      if(dist>10.5)return false;
+      if(now-cubeAt>(mobile?1.45:.75)){staleCube=true;cubeAt=now;}
+      if(now-lastPolePaint>(mobile?.10:.066)||old!==lampAmount.value){lastPolePaint=now;return true;}
+      return false;
+    }
+    function updateSun(){const outside=player.z<-.27||player.y< -2.83||player.y>2.37||player.x>1.76;const gx=outside?Math.round(player.x/3)*3:0,gy=outside?Math.round(player.y/3)*3:0;const key=outside?gx+','+gy:'room';if(key===lightCell)return;lightCell=key;if(outside){const focus=toWorld(gx,gy,(player.z<-.66?-2.15:.05));sun.target.position.copy(focus);sun.position.copy(focus).add(toWorld(11.2,13.8,12.0));sc.left=sc.bottom=-11.7;sc.right=sc.top=11.7;sc.far=52;sun.shadow.normalBias=.0032;sun.intensity=2.28;hemi.intensity=1.44;hemi.groundColor.setHex(0xafada0);}else{sun.position.copy(toWorld(4.4,5.4,4.7));sun.target.position.copy(toWorld(-.3,-.28,.24));sc.left=-4.4;sc.right=4.4;sc.bottom=-4.2;sc.top=4.2;sc.far=19;sun.shadow.normalBias=.0018;sun.intensity=2.13;hemi.intensity=1.36;hemi.groundColor.setHex(0xb8a38c);}sun.target.updateMatrixWorld();sc.updateProjectionMatrix();renderer.shadowMap.needsUpdate=true;}
+    function paintFrame(){paintCam();updateSun();if(mobile){const viewer=new THREE.Vector3(player.x,player.y,player.z+eye);for(const mesh of spatial){const sphere=mesh.geometry.boundingSphere;mesh.visible=sphere.center.distanceToSquared(viewer)<((player.z<-.28?39:25)+sphere.radius)**2;}}mirrorCube();renderer.render(scene,camera);stat.frames++;}
+    let signature='',during=0,slow=0;function animate(now){requestAnimationFrame(animate);if(document.hidden)return;const rawDt=lastFrame?(now-lastFrame)/1000:0,dt=Math.min(.075,rawDt);lastFrame=now;elapsed+=dt;moveInput(dt);renderDoors(dt);const role=nearest();if(role!==activeRole||elapsed>.19){activeRole=role;$('action').hidden=!role;if(role)$('action').textContent=(role==='pole'?(poleOn?'電柱を消す':'電柱を七色に点灯'):motions[role].name+(motions[role].want>=.7?'を閉める':'を開ける'))+(touch?'':'　E');elapsed=0;}
+      const sig=[player.x,player.y,player.z,eye,pitch,yaw,layout,...doorKeys.map(k=>motions[k].t)].join('|');const animated=updatePole(now*.001,dt);if(animated||redraw||signature!==sig){paintFrame();redraw=false;signature=sig;if(mobile){during++;if(rawDt>.047)slow++;if(during>=22){if(slow>13&&fidelityDpr>.68){fidelityDpr=Math.max(.68,fidelityDpr-.13);resized();}during=slow=0;}}}}
     setLayout(1);goto('entry');ready=true;renderer.shadowMap.needsUpdate=true;paintFrame();info.hidden=true;$('loading').hidden=true;$('hud').hidden=false;$('welcome').hidden=false;
     function mirrorProjection(){return reflectors.map(m=>{const box=m.userData.glass;const coords=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y])=>m.localToWorld(new THREE.Vector3(x*box.w*.5,y*box.h*.5,0)).project(camera)).map(v=>[(v.x+1)*innerWidth*.5,(-v.y+1)*innerHeight*.5]);return {name:box.n,corners:coords};});}
     function mirrorPixels(){return reflectors.map(m=>{const rt=m.getRenderTarget(),edge=32,b=new Uint16Array(edge*edge*4);renderer.readRenderTargetPixels(rt,Math.floor((rt.width-edge)/2),Math.floor((rt.height-edge)/2),edge,edge,b);let hash=2166136261,nonzero=0;for(let i=0;i<b.length;i++){hash=Math.imul(hash^b[i],16777619);if(b[i])nonzero++;}return {hash:hash>>>0,nonzero};});}
-    window.IrohaWalk={ready:true,stats:stat,data:sceneData,goto,setLayout,toggle,step:stepping,state:()=>({player:{...player},yaw,pitch,eye,layout,doors:Object.fromEntries(Object.entries(motions).map(([k,v])=>[k,+v.t.toFixed(3)]))}),look(dx,dy){lookBy(dx,dy);},pose(x,y,z,e,az,el){Object.assign(player,{x,y,z});eye=e;yaw=az;pitch=el;paintCam();},frame:paintFrame,fov,mirrorProjection,mirrorPixels,mirrorMatrices:()=>reflectors.map(m=>m.camera.matrixWorld.toArray()),canvas};
+    window.IrohaWalk={ready:true,stats:stat,data:sceneData,goto,setLayout,toggle,step:stepping,state:()=>({player:{...player},yaw,pitch,eye,layout,poleOn,poleLevel:lampAmount.value,polePhase:lampPhase.value,fridgeLight:fridgeLight.intensity,doors:Object.fromEntries(Object.entries(motions).map(([k,v])=>[k,+v.t.toFixed(3)]))}),look(dx,dy){lookBy(dx,dy);},pose(x,y,z,e,az,el){Object.assign(player,{x,y,z});eye=e;yaw=az;pitch=el;paintCam();},frame:paintFrame,fov,mirrorProjection,mirrorPixels,mirrorMatrices:()=>reflectors.map(m=>m.camera.matrixWorld.toArray()),canvas};
     requestAnimationFrame(animate);
-  }catch(err){console.error(err);info.textContent='部屋を開けませんでした。WebGL に対応するブラウザで開き直してください。';$('detail').textContent=String(err.message||err);}
+  }catch(err){showFailure(err);}
+  function showFailure(err){
+    const kind=err.category||category;
+    console.error(err);
+    if(kind==='network')info.textContent='部屋のデータを受信できませんでした。通信が戻ったら読み込みをやり直せます。';
+    else if(kind==='webgl')info.textContent='このブラウザで3D描画を開始できませんでした。SafariまたはChromeで開き直してください。';
+    else if(kind==='graphics')info.textContent='3D描画が中断されました。軽量版で部屋を開き直せます。';
+    else info.textContent='部屋のデータを展開できませんでした。再読み込みしてください。';
+    $('detail').textContent=[err.kind,err.url?new URL(err.url,location.href).href:'',err.message].filter(Boolean).join('　');
+    $('recovery').hidden=false;$('again').onclick=()=>recover(activeTier==='light',true);$('lighter').onclick=()=>recover(true,true);
+    if(activeTier==='full'&&kind!=='webgl'&&cfg?.external){info.textContent+='　軽量版で読み込み直します。';setTimeout(()=>recover(true,false),900);}
+  }
 })();
 </script></body></html>
